@@ -127,6 +127,9 @@ function ContatoPageContent() {
             
             setContactInfo({
               address: settingsMap.address || '',
+              city: settingsMap.city || '',
+              state: settingsMap.state || '',
+              zipCode: settingsMap.zipCode || '',
               phone: settingsMap.phone || '',
               whatsapp: settingsMap.whatsapp || '',
               email: settingsMap.email || '',
@@ -532,32 +535,40 @@ function ContatoPageContent() {
                   </CardContent>
                 </Card>
 
-                {/* Redes Sociais */}
+                {/* Redes Sociais — URLs de Configurações do site */}
+                {(contactInfo?.instagram || contactInfo?.facebook) && (
                 <Card>
                   <CardHeader>
                     <CardTitle className="text-lg">{t.info.social}</CardTitle>
                   </CardHeader>
                   <CardContent>
                     <div className="flex gap-4">
+                      {contactInfo?.instagram && (
                       <a
-                        href="https://instagram.com/hotelsonata"
+                        href={contactInfo.instagram}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="p-3 bg-gradient-to-br from-purple-600 to-pink-600 rounded-lg hover:scale-110 transition-transform"
+                        aria-label="Instagram"
                       >
                         <Instagram className="h-5 w-5 text-white" />
                       </a>
+                      )}
+                      {contactInfo?.facebook && (
                       <a
-                        href="https://facebook.com/hotelsonata"
+                        href={contactInfo.facebook}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="p-3 bg-blue-600 rounded-lg hover:scale-110 transition-transform"
+                        aria-label="Facebook"
                       >
                         <Facebook className="h-5 w-5 text-white" />
                       </a>
+                      )}
                     </div>
                   </CardContent>
                 </Card>
+                )}
               </div>
             </div>
           </div>
