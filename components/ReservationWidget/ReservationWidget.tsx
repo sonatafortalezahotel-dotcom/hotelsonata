@@ -40,7 +40,7 @@ import {
   distributeGuests,
   getGuestDistributionErrorMessage,
 } from "@/lib/utils/guestDistribution";
-import { buildOmnibeesUrl, getOmnibeesDistributionErrorMessage, OMNIBEES_HOTEL_URL, getReserveNowLabel } from "@/lib/utils/omnibees";
+import { buildOmnibeesUrl, getOmnibeesDistributionErrorMessage, OMNIBEES_HOTEL_URL, getReserveNowLabel, navigateToOmnibees } from "@/lib/utils/omnibees";
 import {
   disableCheckInCalendarDate,
   disableCheckOutCalendarDate,
@@ -219,7 +219,7 @@ export default function ReservationWidget({
   /** Redireciona para o motor de reservas Omnibees */
   const handleGoToOmnibees = () => {
     if (!checkIn || !checkOut) {
-      window.open(OMNIBEES_HOTEL_URL, "_blank", "noopener,noreferrer");
+      navigateToOmnibees(OMNIBEES_HOTEL_URL, { newTab: true });
       return;
     }
     if (!isAfter(startOfDay(checkOut), startOfDay(checkIn))) {
@@ -272,7 +272,7 @@ export default function ReservationWidget({
           : "Redirecionando para o sistema de reservas..."
       );
       setTimeout(() => {
-        window.location.href = omnibeesUrl;
+        navigateToOmnibees(omnibeesUrl);
       }, 500);
     } catch (error: unknown) {
       console.error("Erro ao redirecionar:", error);
