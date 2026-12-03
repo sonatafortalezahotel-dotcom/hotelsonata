@@ -20,7 +20,7 @@ import { useLanguage } from "@/lib/context/LanguageContext";
 import { useEditor } from "@/lib/context/EditorContext";
 import { PageText } from "@/components/PageEditor";
 import { getPageContent } from "@/lib/utils/pageContent";
-import { buildOmnibeesUrl, getOmnibeesDistributionErrorMessage, OMNIBEES_HOTEL_URL, getReserveNowLabel } from "@/lib/utils/omnibees";
+import { buildOmnibeesUrl, getOmnibeesDistributionErrorMessage, OMNIBEES_HOTEL_URL, getReserveNowLabel, navigateToOmnibees } from "@/lib/utils/omnibees";
 import {
   disableCheckInCalendarDate,
   disableCheckOutCalendarDate,
@@ -104,7 +104,7 @@ export default function ReservationForm({
 
   const handleReserve = () => {
     if (!checkIn || !checkOut) {
-      window.open(OMNIBEES_HOTEL_URL, "_blank", "noopener,noreferrer");
+      navigateToOmnibees(OMNIBEES_HOTEL_URL, { newTab: true });
       return;
     }
 
@@ -144,7 +144,7 @@ export default function ReservationForm({
       
       // Pequeno delay para o usuário ver o feedback
       setTimeout(() => {
-        window.location.href = omnibeesUrl;
+        navigateToOmnibees(omnibeesUrl);
       }, 500);
     } catch (error) {
       setIsLoading(false);
