@@ -153,3 +153,34 @@ export function getOmnibeesDistributionErrorMessage(
   }
   return null;
 }
+
+/**
+ * Navega para o motor Omnibees preservando o rastreamento de anúncios.
+ *
+ * Usa um <a> temporário em vez de window.open/location.href para que o
+ * Vinculador de Conversões do Google (GTM) adicione o parâmetro _gl
+ * (gclid/cookies) na URL. Sem isso, o clique do anúncio se perde ao
+ * trocar de domínio (hotelsonata.com.br -> book.omnibees.com) e as
+ * reservas não são atribuídas às campanhas.
+ */
+export function navigateToOmnibees(
+  url: string,
+  options: { newTab?: boolean } = {}
+): void {
+  if (typeof document === "undefined") return;
+
+  const link = document.createElement("a");
+  link.href = url;
+  if (options.newTab) {
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+  }
+  link.style.display = "none";
+  document.body.appendChild(link);
+
+  // O vinculador decora o link nos eventos mousedown/click
+  link.dispatchEvent(new MouseEvent("mousedown", { bubbles: true, cancelable: true }));
+  link.click();
+
+  window.setTimeout(() => link.remove(), 1000);
+}
