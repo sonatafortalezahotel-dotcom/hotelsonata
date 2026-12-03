@@ -21,7 +21,7 @@ import { useEditor } from "@/lib/context/EditorContext";
 import { PageText } from "@/components/PageEditor";
 import { getPageContent } from "@/lib/utils/pageContent";
 import { toast } from "sonner";
-import { buildOmnibeesUrl, getOmnibeesDistributionErrorMessage, OMNIBEES_HOTEL_URL, getReserveNowLabel } from "@/lib/utils/omnibees";
+import { buildOmnibeesUrl, getOmnibeesDistributionErrorMessage, OMNIBEES_HOTEL_URL, getReserveNowLabel, navigateToOmnibees } from "@/lib/utils/omnibees";
 import {
   disableCheckInCalendarDate,
   disableCheckOutCalendarDate,
@@ -175,7 +175,7 @@ export default function BookingBar({ isHomePage = false }: BookingBarProps) {
 
   const handleReserve = () => {
     if (!checkIn || !checkOut) {
-      window.open(OMNIBEES_HOTEL_URL, "_blank", "noopener,noreferrer");
+      navigateToOmnibees(OMNIBEES_HOTEL_URL, { newTab: true });
       return;
     }
 
@@ -213,7 +213,7 @@ export default function BookingBar({ isHomePage = false }: BookingBarProps) {
       );
       
       setTimeout(() => {
-        window.location.href = omnibeesUrl;
+        navigateToOmnibees(omnibeesUrl);
       }, 500);
     } catch (error) {
       setIsLoading(false);
